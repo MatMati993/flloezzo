@@ -1,0 +1,2013 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="theme-color" content="#0A0F1A">
+    <title>Floezzo - System contentu TikTok gotowy w 48h</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Sora:wght@300;400;600;700;800&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            --primary: #0A0F1A;
+            --secondary: #1A1F3A;
+            --accent: #00E0E8;
+            --text-primary: #FFFFFF;
+            --text-secondary: #A0A0B8;
+            --surface: rgba(0, 224, 232, 0.05);
+            --glass: rgba(0, 224, 232, 0.08);
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--primary);
+            color: var(--text-primary);
+            overflow-x: hidden;
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            -webkit-tap-highlight-color: transparent;
+        }
+        
+        h1, h2, h3 {
+            font-family: 'Sora', sans-serif;
+            font-weight: 700;
+            letter-spacing: -0.03em;
+            color: var(--accent);
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+        
+        /* Language Switcher */
+        .lang-switcher {
+            display: flex;
+            gap: 4px;
+            background: rgba(0, 224, 232, 0.1);
+            border-radius: 8px;
+            padding: 4px;
+            border: 1px solid rgba(0, 224, 232, 0.3);
+        }
+        
+        .lang-btn {
+            padding: 6px 12px;
+            background: transparent;
+            border: none;
+            color: var(--text-secondary);
+            font-weight: 600;
+            font-size: 0.9rem;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            touch-action: manipulation;
+            -webkit-user-select: none;
+            user-select: none;
+            min-width: 44px;
+            min-height: 44px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .lang-btn:active {
+            transform: scale(0.95);
+        }
+        
+        .lang-btn.active {
+            background: var(--accent);
+            color: var(--primary);
+        }
+        
+        .lang-btn:hover:not(.active) {
+            color: var(--accent);
+        }
+        
+        /* Navigation */
+        .nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(10, 15, 26, 0.85);
+            backdrop-filter: blur(40px) saturate(180%);
+            -webkit-backdrop-filter: blur(40px) saturate(180%);
+            border-bottom: 1px solid rgba(0, 224, 232, 0.15);
+            padding: 16px 0;
+            z-index: 999;
+            transition: all 0.3s ease;
+        }
+        
+        .nav.scrolled {
+            background: rgba(10, 15, 26, 0.95);
+            padding: 12px 0;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+        }
+        
+        .nav-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            transition: transform 0.3s ease;
+        }
+        
+        .logo:hover {
+            transform: scale(1.05);
+        }
+        
+        .logo-svg {
+            width: 65px;
+            height: 65px;
+            transition: all 0.3s ease;
+        }
+        
+        .nav.scrolled .logo-svg {
+            width: 55px;
+            height: 55px;
+        }
+        
+        .logo-text {
+            font-family: 'Quicksand', sans-serif;
+            font-size: 2rem;
+            font-weight: 600;
+            color: var(--accent);
+            letter-spacing: 0;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 32px;
+            align-items: center;
+        }
+        
+        .nav-link {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent);
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover {
+            color: var(--accent);
+        }
+        
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        
+        .nav-cta {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+        }
+        
+        .nav-btn {
+            padding: 10px 24px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            border-radius: 8px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-btn-primary {
+            background: linear-gradient(135deg, var(--accent) 0%, #00b8c4 100%);
+            color: var(--primary);
+        }
+        
+        .nav-btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 224, 232, 0.4);
+        }
+        
+        .mobile-menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--accent);
+            font-size: 1.5rem;
+            cursor: pointer;
+            padding: 8px;
+            touch-action: manipulation;
+            -webkit-user-select: none;
+            user-select: none;
+            min-width: 44px;
+            min-height: 44px;
+        }
+        
+        .mobile-menu-toggle:active {
+            transform: scale(0.9);
+        }
+        
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            padding: 120px 0 80px 0;
+        }
+        
+        .hero-bg {
+            position: absolute;
+            inset: 0;
+            z-index: 0;
+            overflow: hidden;
+        }
+        
+        .stat-item {
+            position: absolute;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 20px;
+            background: rgba(0, 224, 232, 0.1);
+            border: 1px solid rgba(0, 224, 232, 0.3);
+            border-radius: 20px;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--accent);
+            backdrop-filter: blur(10px);
+            animation: riseUp 12s infinite ease-in-out;
+            opacity: 0;
+            white-space: nowrap;
+        }
+        
+        @keyframes riseUp {
+            0% {
+                transform: translateY(100vh) scale(0.8);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            85% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-20vh) scale(1.1);
+                opacity: 0;
+            }
+        }
+        
+        .geometric-shape {
+            position: absolute;
+            border: 1px solid rgba(0, 224, 232, 0.15);
+            border-radius: 50%;
+            animation: float 20s infinite ease-in-out;
+        }
+        
+        .shape-1 {
+            width: 400px;
+            height: 400px;
+            top: -200px;
+            right: -100px;
+            animation-delay: 0s;
+            background: radial-gradient(circle, rgba(0, 224, 232, 0.05) 0%, transparent 70%);
+        }
+        
+        .shape-2 {
+            width: 300px;
+            height: 300px;
+            bottom: -150px;
+            left: -80px;
+            animation-delay: -7s;
+            background: radial-gradient(circle, rgba(0, 224, 232, 0.05) 0%, transparent 70%);
+        }
+        
+        .shape-3 {
+            width: 200px;
+            height: 200px;
+            top: 50%;
+            left: 10%;
+            animation-delay: -14s;
+            border-radius: 30%;
+            transform: rotate(45deg);
+            background: radial-gradient(circle, rgba(0, 224, 232, 0.05) 0%, transparent 70%);
+        }
+        
+        @keyframes float {
+            0%, 100% {
+                transform: translate(0, 0) rotate(0deg);
+            }
+            33% {
+                transform: translate(30px, -30px) rotate(120deg);
+            }
+            66% {
+                transform: translate(-20px, 20px) rotate(240deg);
+            }
+        }
+        
+        .particles {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+        }
+        
+        .particle {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: var(--accent);
+            border-radius: 50%;
+            animation: particle-float 15s infinite;
+            box-shadow: 0 0 10px var(--accent);
+        }
+        
+        @keyframes particle-float {
+            0%, 100% {
+                transform: translate(0, 0);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translate(100px, -100vh);
+                opacity: 0;
+            }
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        
+        .hero h1 {
+            font-size: clamp(2.5rem, 6vw, 4.5rem);
+            line-height: 1.1;
+            margin-bottom: 24px;
+            animation: slideInUp 0.8s ease-out;
+        }
+        
+        .hero-subheadline {
+            font-size: clamp(1.1rem, 2vw, 1.4rem);
+            color: var(--text-secondary);
+            margin-bottom: 40px;
+            line-height: 1.6;
+            animation: slideInUp 0.8s ease-out 0.2s both;
+        }
+        
+        @keyframes slideInUp {
+            from {
+                transform: translateY(30px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+        
+        .benefits {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 16px;
+            margin: 40px 0;
+            text-align: left;
+            animation: slideInUp 0.8s ease-out 0.4s both;
+        }
+        
+        .benefit-item {
+            display: grid;
+            grid-template-columns: auto 1fr;
+            align-items: start;
+            gap: 12px;
+            font-size: 1.1rem;
+            background: var(--glass);
+            padding: 20px 24px;
+            border-radius: 12px;
+            border: 1px solid rgba(0, 224, 232, 0.1);
+        }
+        
+        .benefit-item span:first-child {
+            font-size: 1.3rem;
+            color: var(--accent);
+            line-height: 1.5;
+            padding-top: 2px;
+        }
+        
+        .benefit-item span:last-child {
+            line-height: 1.5;
+        }
+        
+        .cta-buttons {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            margin: 60px 0 48px 0;
+            animation: slideInUp 0.8s ease-out 0.6s both;
+            flex-wrap: wrap;
+        }
+        
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 18px 36px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border-radius: 12px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+            border: none;
+            touch-action: manipulation;
+            -webkit-user-select: none;
+            user-select: none;
+        }
+        
+        .btn:active {
+            transform: scale(0.98);
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, var(--accent) 0%, #00b8c4 100%);
+            color: var(--primary);
+            box-shadow: 0 10px 40px rgba(0, 224, 232, 0.3);
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 15px 50px rgba(0, 224, 232, 0.4);
+        }
+        
+        .btn-secondary {
+            background: rgba(0, 224, 232, 0.1);
+            color: var(--accent);
+            border: 2px solid var(--accent);
+        }
+        
+        .btn-secondary:hover {
+            background: rgba(0, 224, 232, 0.2);
+            transform: translateY(-2px);
+        }
+        
+        .recommended {
+            position: relative;
+        }
+        
+        .recommended::before {
+            content: attr(data-recommended);
+            position: absolute;
+            top: -24px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: var(--primary);
+            background: var(--accent);
+            padding: 4px 12px;
+            border-radius: 6px;
+            white-space: nowrap;
+        }
+        
+        .trust-badges {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            justify-content: center;
+            margin-top: 40px;
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            animation: slideInUp 0.8s ease-out 0.8s both;
+        }
+        
+        .trust-badge {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        /* Sections */
+        section {
+            padding: 100px 0;
+            position: relative;
+        }
+        
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+        
+        .section-header h2 {
+            font-size: clamp(2rem, 4vw, 3rem);
+            margin-bottom: 16px;
+        }
+        
+        .section-header p {
+            font-size: 1.2rem;
+            color: var(--text-secondary);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        
+        /* Visual Elements */
+        .visual-card {
+            background: var(--glass);
+            border: 1px solid rgba(0, 224, 232, 0.2);
+            border-radius: 20px;
+            padding: 40px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .split-visual {
+            display: grid;
+            grid-template-columns: 1fr auto 1fr;
+            gap: 32px;
+            margin: 60px 0;
+            align-items: center;
+        }
+        
+        .visual-before, .visual-after {
+            padding: 48px;
+            border-radius: 20px;
+            text-align: center;
+            position: relative;
+        }
+        
+        .visual-before {
+            background: linear-gradient(135deg, rgba(139, 0, 0, 0.1) 0%, rgba(139, 0, 0, 0.05) 100%);
+            border: 2px solid rgba(139, 0, 0, 0.3);
+        }
+        
+        .visual-after {
+            background: linear-gradient(135deg, rgba(0, 224, 232, 0.1) 0%, rgba(0, 224, 232, 0.05) 100%);
+            border: 2px solid var(--accent);
+        }
+        
+        .visual-label {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 24px;
+        }
+        
+        .visual-stats {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-top: 24px;
+        }
+        
+        .visual-stat {
+            font-size: 1.1rem;
+            padding: 12px;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 8px;
+        }
+        
+        .arrow-separator {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: var(--accent);
+            animation: arrow-bounce 2s ease-in-out infinite;
+        }
+        
+        @keyframes arrow-bounce {
+            0%, 100% { transform: translateX(0); }
+            50% { transform: translateX(10px); }
+        }
+        
+        /* Story Section */
+        .story-box {
+            background: var(--glass);
+            border: 1px solid rgba(0, 224, 232, 0.2);
+            border-radius: 20px;
+            padding: 48px;
+            max-width: 800px;
+            margin: 0 auto;
+            font-size: 1.2rem;
+            line-height: 1.8;
+        }
+        
+        .story-box .story-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--accent);
+            margin-bottom: 24px;
+        }
+        
+        .story-box .highlight {
+            color: var(--accent);
+            font-weight: 600;
+        }
+        
+        .story-effects {
+            display: grid;
+            gap: 16px;
+            margin-top: 32px;
+        }
+        
+        .story-effect {
+            background: rgba(0, 224, 232, 0.05);
+            padding: 16px 24px;
+            border-radius: 12px;
+            border-left: 4px solid var(--accent);
+        }
+        
+        /* Process Steps */
+        .process-grid {
+            display: grid;
+            gap: 40px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        
+        .process-step {
+            display: grid;
+            grid-template-columns: 80px 1fr;
+            gap: 24px;
+            align-items: center;
+            background: var(--glass);
+            border: 1px solid rgba(0, 224, 232, 0.2);
+            border-radius: 20px;
+            padding: 40px;
+        }
+        
+        .step-number {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--accent) 0%, #00b8c4 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--primary);
+        }
+        
+        .step-content h3 {
+            color: var(--accent);
+            margin-bottom: 12px;
+            font-size: 1.4rem;
+        }
+        
+        .step-content p {
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+        }
+        
+        /* Pricing */
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 32px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        
+        .pricing-card {
+            background: var(--glass);
+            border: 2px solid rgba(0, 224, 232, 0.2);
+            border-radius: 20px;
+            padding: 40px;
+            position: relative;
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .pricing-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--accent);
+            box-shadow: 0 20px 60px rgba(0, 224, 232, 0.2);
+        }
+        
+        .pricing-card.featured {
+            border-color: var(--accent);
+            box-shadow: 0 20px 60px rgba(0, 224, 232, 0.15);
+        }
+        
+        .pricing-card.featured::before {
+            content: attr(data-featured);
+            position: absolute;
+            top: -16px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--accent);
+            color: var(--primary);
+            padding: 6px 20px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 700;
+        }
+        
+        .pricing-header h3 {
+            font-size: 1.5rem;
+            margin-bottom: 8px;
+        }
+        
+        .pricing-price {
+            font-size: 3rem;
+            font-weight: 800;
+            color: var(--accent);
+            margin: 20px 0;
+        }
+        
+        .pricing-price span {
+            font-size: 1.2rem;
+            font-weight: 400;
+            color: var(--text-secondary);
+        }
+        
+        .pricing-features {
+            list-style: none;
+            margin: 32px 0;
+            min-height: 280px;
+        }
+        
+        .pricing-features li {
+            padding: 12px 0;
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            border-bottom: 1px solid rgba(0, 224, 232, 0.1);
+        }
+        
+        .pricing-features li:last-child {
+            border-bottom: none;
+        }
+        
+        .pricing-features li::before {
+            content: '✓';
+            color: var(--accent);
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+        
+        .pricing-for {
+            margin-top: 24px;
+            padding-top: 24px;
+            border-top: 1px solid rgba(0, 224, 232, 0.2);
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+        }
+        
+        .pricing-for strong {
+            color: var(--accent);
+            display: block;
+            margin-bottom: 8px;
+        }
+        
+        /* Modes */
+        .modes-grid {
+            display: grid;
+            gap: 24px;
+        }
+        
+        .mode-card {
+            background: var(--glass);
+            border: 1px solid rgba(0, 224, 232, 0.2);
+            border-radius: 16px;
+            padding: 32px;
+            transition: all 0.3s ease;
+        }
+        
+        .mode-card:hover {
+            border-color: var(--accent);
+            transform: translateX(8px);
+        }
+        
+        .mode-header {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 16px;
+        }
+        
+        .mode-title {
+            font-size: 1.4rem;
+            color: var(--accent);
+        }
+        
+        .mode-availability {
+            display: flex;
+            gap: 12px;
+            margin-top: 12px;
+            font-size: 0.9rem;
+        }
+        
+        .badge {
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-weight: 600;
+        }
+        
+        .badge-starter {
+            background: rgba(0, 224, 232, 0.15);
+            color: var(--accent);
+        }
+        
+        .badge-complete {
+            background: var(--accent);
+            color: var(--primary);
+        }
+        
+        /* Case Studies */
+        .case-studies {
+            display: grid;
+            gap: 32px;
+        }
+        
+        .case-study {
+            background: var(--glass);
+            border: 1px solid rgba(0, 224, 232, 0.2);
+            border-radius: 16px;
+            padding: 40px;
+        }
+        
+        .case-title {
+            font-size: 1.5rem;
+            color: var(--accent);
+            margin-bottom: 24px;
+        }
+        
+        .case-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 24px;
+        }
+        
+        .case-stat {
+            text-align: center;
+            padding: 20px;
+            background: rgba(0, 224, 232, 0.05);
+            border-radius: 12px;
+        }
+        
+        .case-stat-value {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--accent);
+        }
+        
+        .case-stat-label {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+        
+        /* Objections */
+        .objections-grid {
+            display: grid;
+            gap: 24px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        
+        .objection-card {
+            background: var(--glass);
+            border: 1px solid rgba(0, 224, 232, 0.2);
+            border-radius: 16px;
+            padding: 32px;
+        }
+        
+        .objection-question {
+            font-size: 1.3rem;
+            color: var(--accent);
+            margin-bottom: 16px;
+            font-weight: 600;
+        }
+        
+        .objection-answer {
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+        
+        /* Sticky CTA */
+        .sticky-cta {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(10, 15, 26, 0.95);
+            backdrop-filter: blur(20px);
+            border-top: 1px solid rgba(0, 224, 232, 0.2);
+            padding: 4px 0;
+            z-index: 1000;
+            transform: translateY(100%);
+            transition: transform 0.3s ease;
+        }
+        
+        .sticky-cta .cta-buttons {
+            margin: 0;
+            animation: none;
+            gap: 32px;
+        }
+        
+        .sticky-cta .btn {
+            padding: 10px 24px;
+            font-size: 0.95rem;
+        }
+        
+        .sticky-cta.visible {
+            transform: translateY(0);
+        }
+        
+        /* Footer */
+        footer {
+            padding: 40px 0;
+            border-top: 1px solid rgba(0, 224, 232, 0.1);
+            text-align: center;
+            color: var(--text-secondary);
+        }
+        
+        /* Responsive */
+        @media (max-width: 968px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .mobile-menu-toggle {
+                display: block;
+            }
+            
+            .nav-links.mobile-open {
+                display: flex;
+                flex-direction: column;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: rgba(10, 15, 26, 0.98);
+                padding: 24px;
+                gap: 20px;
+                border-bottom: 1px solid rgba(0, 224, 232, 0.2);
+            }
+            
+            .nav-cta {
+                flex-direction: column;
+                width: 100%;
+            }
+            
+            .lang-switcher {
+                width: 100%;
+                justify-content: center;
+            }
+            
+            .nav-btn {
+                width: 100%;
+                text-align: center;
+            }
+            
+            .split-visual {
+                grid-template-columns: 1fr;
+            }
+            
+            .arrow-separator {
+                transform: rotate(90deg);
+            }
+            
+            .process-step {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            
+            .step-number {
+                margin: 0 auto;
+            }
+            
+            .pricing-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                padding: 0 16px;
+            }
+            
+            .hero {
+                min-height: auto;
+                padding: 100px 0 60px 0;
+            }
+            
+            .hero h1 {
+                font-size: 2rem;
+                line-height: 1.2;
+            }
+            
+            .hero-subheadline {
+                font-size: 1rem;
+            }
+            
+            .benefits {
+                gap: 12px;
+            }
+            
+            .benefit-item {
+                padding: 16px;
+                font-size: 1rem;
+            }
+            
+            .cta-buttons {
+                flex-direction: column;
+                gap: 12px;
+                margin: 40px 0 32px 0;
+            }
+            
+            .btn {
+                width: 100%;
+                justify-content: center;
+                padding: 16px 24px;
+                font-size: 1rem;
+            }
+            
+            .recommended::before {
+                font-size: 0.7rem;
+                padding: 3px 10px;
+                top: -20px;
+            }
+            
+            .trust-badges {
+                flex-direction: column;
+                gap: 12px;
+                font-size: 0.85rem;
+            }
+            
+            section {
+                padding: 60px 0;
+            }
+            
+            .section-header h2 {
+                font-size: 1.8rem;
+            }
+            
+            .section-header p {
+                font-size: 1rem;
+            }
+            
+            .visual-before, .visual-after {
+                padding: 24px;
+            }
+            
+            .visual-label {
+                font-size: 1.2rem;
+            }
+            
+            .visual-stat {
+                font-size: 0.95rem;
+                padding: 10px;
+            }
+            
+            .story-box {
+                padding: 24px;
+                font-size: 1rem;
+            }
+            
+            .story-box .story-title {
+                font-size: 1.4rem;
+            }
+            
+            .story-effect {
+                padding: 12px 16px;
+                font-size: 0.95rem;
+            }
+            
+            .process-step {
+                padding: 24px;
+            }
+            
+            .step-content h3 {
+                font-size: 1.2rem;
+            }
+            
+            .step-content p {
+                font-size: 1rem;
+            }
+            
+            .pricing-card {
+                padding: 24px;
+            }
+            
+            .pricing-card.featured::before {
+                font-size: 0.75rem;
+                padding: 5px 16px;
+                top: -14px;
+            }
+            
+            .pricing-price {
+                font-size: 2.5rem;
+            }
+            
+            .pricing-features {
+                min-height: auto;
+                font-size: 0.95rem;
+            }
+            
+            .mode-card {
+                padding: 20px;
+            }
+            
+            .mode-title {
+                font-size: 1.2rem;
+            }
+            
+            .mode-card p {
+                font-size: 0.95rem;
+            }
+            
+            .case-study {
+                padding: 24px;
+            }
+            
+            .case-title {
+                font-size: 1.2rem;
+            }
+            
+            .case-stats {
+                grid-template-columns: 1fr;
+                gap: 16px;
+            }
+            
+            .case-stat-value {
+                font-size: 1.8rem;
+            }
+            
+            .objection-card {
+                padding: 20px;
+            }
+            
+            .objection-question {
+                font-size: 1.1rem;
+            }
+            
+            .objection-answer {
+                font-size: 1rem;
+            }
+            
+            .sticky-cta .cta-buttons {
+                flex-direction: row;
+                gap: 12px;
+                flex-wrap: wrap;
+            }
+            
+            .sticky-cta .btn {
+                padding: 12px 20px;
+                font-size: 0.85rem;
+                flex: 1;
+                min-width: 140px;
+            }
+            
+            /* Hide geometric shapes on mobile for better performance */
+            .geometric-shape {
+                display: none;
+            }
+            
+            /* Reduce particles on mobile */
+            .particle:nth-child(n+26) {
+                display: none;
+            }
+            
+            /* Adjust stat items for mobile */
+            .stat-item {
+                font-size: 0.75rem;
+                padding: 8px 14px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .logo-text {
+                font-size: 1.5rem;
+            }
+            
+            .nav {
+                padding: 12px 0;
+            }
+            
+            .hero h1 {
+                font-size: 1.75rem;
+            }
+            
+            .hero-subheadline {
+                font-size: 0.95rem;
+            }
+            
+            .btn {
+                padding: 14px 20px;
+                font-size: 0.95rem;
+            }
+            
+            .pricing-grid {
+                gap: 24px;
+            }
+            
+            .sticky-cta .cta-buttons {
+                flex-direction: column;
+                gap: 8px;
+            }
+            
+            .sticky-cta .btn {
+                width: 100%;
+                font-size: 0.8rem;
+                padding: 10px 16px;
+            }
+            
+            .split-visual {
+                gap: 20px;
+            }
+            
+            .arrow-separator {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="nav" id="nav">
+        <div class="nav-container">
+            <a href="#" class="logo">
+                <span class="logo-text">Floezzo</span>
+            </a>
+            
+            <button class="mobile-menu-toggle" id="mobile-toggle">☰</button>
+            
+            <div class="nav-links" id="nav-links">
+                <a href="#story" class="nav-link" data-lang-pl="Jak to działa" data-lang-de="Wie es funktioniert">Jak to działa</a>
+                <a href="#modes" class="nav-link" data-lang-pl="Funkcje" data-lang-de="Funktionen">Funkcje</a>
+                <a href="#pricing" class="nav-link" data-lang-pl="Cennik" data-lang-de="Preise">Cennik</a>
+                <a href="#proof" class="nav-link" data-lang-pl="Dowody" data-lang-de="Beweise">Dowody</a>
+                <div class="nav-cta">
+                    <div class="lang-switcher">
+                        <button class="lang-btn active" data-lang="pl">PL</button>
+                        <button class="lang-btn" data-lang="de">DE</button>
+                    </div>
+                    <a href="#pricing" class="nav-btn nav-btn-primary" data-lang-pl="Rozpocznij" data-lang-de="Starten">Rozpocznij</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-bg">
+            <div class="geometric-shape shape-1"></div>
+            <div class="geometric-shape shape-2"></div>
+            <div class="geometric-shape shape-3"></div>
+            <div class="particles" id="particles"></div>
+            <div id="stats-container"></div>
+        </div>
+        
+        <div class="container">
+            <div class="hero-content">
+                <h1 data-lang-pl="Floezzo uczy Cię tworzyć content, który przyciąga uwagę bez kursów i agencji." 
+                    data-lang-de="Floezzo lehrt dich, Content zu erstellen, der Aufmerksamkeit erregt – ohne Kurse und Agenturen.">
+                    Floezzo uczy Cię tworzyć content, który przyciąga uwagę bez kursów i agencji.
+                </h1>
+                
+                <p class="hero-subheadline" 
+                   data-lang-pl="Twórz jak ekspert, działaj jak agencja. System Floezzo daje Ci wiedzę, scenariusze i strategię.<br>Ty tylko nagrywasz. AI uczy cię podczas pracy.<br>Bez kursu za 2,500 EUR. Bez agencji za 10,000 EUR/msc."
+                   data-lang-de="Erstelle wie ein Experte, handle wie eine Agentur. Das Floezzo-System gibt dir Wissen, Skripte und Strategie.<br>Du filmst nur. KI lehrt dich während der Arbeit.<br>Ohne Kurs für 2.500 EUR. Ohne Agentur für 10.000 EUR/Monat.">
+                    Twórz jak ekspert, działaj jak agencja. System Floezzo daje Ci wiedzę, scenariusze i strategię.<br>
+                    Ty tylko nagrywasz. AI uczy cię podczas pracy.<br>
+                    Bez kursu za 2,500 EUR. Bez agencji za 10,000 EUR/msc.
+                </p>
+                
+                <div class="benefits">
+                    <div class="benefit-item">
+                        <span>✓</span>
+                        <span data-lang-pl="<strong>Twórz content, który sam zdobywa uwagę</strong> bez stresu i zgadywania" 
+                              data-lang-de="<strong>Erstelle Content, der von selbst Aufmerksamkeit gewinnt</strong> – ohne Stress und Raten">
+                            <strong>Twórz content, który sam zdobywa uwagę</strong> bez stresu i zgadywania
+                        </span>
+                    </div>
+                    <div class="benefit-item">
+                        <span>✓</span>
+                        <span data-lang-pl="<strong>7-8h/tydzień oszczędności</strong> (z 10h na content → 2-3h)" 
+                              data-lang-de="<strong>7-8h/Woche Zeitersparnis</strong> (von 10h für Content → 2-3h)">
+                            <strong>7-8h/tydzień oszczędności</strong> (z 10h na content → 2-3h)
+                        </span>
+                    </div>
+                    <div class="benefit-item">
+                        <span>✓</span>
+                        <span data-lang-pl="<strong>Uczysz się robiąc</strong> (nie teoria - praktyka od dnia 1)" 
+                              data-lang-de="<strong>Lernen durch Tun</strong> (keine Theorie – Praxis ab Tag 1)">
+                            <strong>Uczysz się robiąc</strong> (nie teoria - praktyka od dnia 1)
+                        </span>
+                    </div>
+                </div>
+                
+                <div class="cta-buttons">
+                    <a href="#pricing" class="btn btn-primary" 
+                       data-lang-pl="STARTER - 97 EUR" 
+                       data-lang-de="STARTER - 97 EUR">
+                        STARTER - 97 EUR
+                    </a>
+                    <a href="#pricing" class="btn btn-primary recommended" 
+                       data-recommended="REKOMENDOWANY"
+                       data-lang-pl="COMPLETE - 297 EUR" 
+                       data-lang-de="COMPLETE - 297 EUR">
+                        COMPLETE - 297 EUR
+                    </a>
+                </div>
+                
+                <div class="trust-badges">
+                    <div class="trust-badge" data-lang-pl="✓ Pełne wsparcie" data-lang-de="✓ Voller Support">✓ Pełne wsparcie</div>
+                    <div class="trust-badge" data-lang-pl="✓ Gotowy system w 24-48h" data-lang-de="✓ Fertiges System in 24-48h">✓ Gotowy system w 24-48h</div>
+                    <div class="trust-badge" data-lang-pl="✓ Lifetime access - płacisz raz, używasz zawsze" data-lang-de="✓ Lifetime Access – einmal zahlen, für immer nutzen">✓ Lifetime access - płacisz raz, używasz zawsze</div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Before/After Visual Section -->
+    <section style="padding: 80px 0; background: linear-gradient(180deg, rgba(0, 224, 232, 0.02) 0%, transparent 100%);">
+        <div class="container">
+            <div class="section-header">
+                <h2 data-lang-pl="Transformacja w 48h" data-lang-de="Transformation in 48h">Transformacja w 48h</h2>
+            </div>
+            
+            <div class="split-visual">
+                <div class="visual-before">
+                    <div class="visual-label" style="color: #ff6b6b;" 
+                         data-lang-pl="PRZED Floezzo" 
+                         data-lang-de="VOR Floezzo">PRZED Floezzo</div>
+                    <div class="visual-stats">
+                        <div class="visual-stat" data-lang-pl="10h/tydzień na content" data-lang-de="10h/Woche für Content">10h/tydzień na content</div>
+                        <div class="visual-stat" data-lang-pl="Brak strategii TikTok" data-lang-de="Keine TikTok-Strategie">Brak strategii TikTok</div>
+                        <div class="visual-stat" data-lang-pl="Konkurencja cię wyprzedza" data-lang-de="Die Konkurrenz überholt dich">Konkurencja cię wyprzedza</div>
+                        <div class="visual-stat" data-lang-pl="Nie wiesz od czego zacząć" data-lang-de="Du weißt nicht, wo du anfangen sollst">Nie wiesz od czego zacząć</div>
+                    </div>
+                </div>
+                
+                <div class="arrow-separator">→</div>
+                
+                <div class="visual-after">
+                    <div class="visual-label" style="color: var(--accent);" 
+                         data-lang-pl="PO Floezzo" 
+                         data-lang-de="NACH Floezzo">PO Floezzo</div>
+                    <div class="visual-stats">
+                        <div class="visual-stat" data-lang-pl="2-3h/tydzień (70% mniej czasu)" data-lang-de="2-3h/Woche (70% weniger Zeit)">2-3h/tydzień (70% mniej czasu)</div>
+                        <div class="visual-stat" data-lang-pl="System działa na autopilocie" data-lang-de="System läuft auf Autopilot">System działa na autopilocie</div>
+                        <div class="visual-stat" data-lang-pl="Organiczny wzrost zasięgów" data-lang-de="Organisches Reichweitenwachstum">Organiczny wzrost zasięgów</div>
+                        <div class="visual-stat" data-lang-pl="Rozumiesz TikToka od środka" data-lang-de="Du verstehst TikTok von innen">Rozumiesz TikToka od środka</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Story Section -->
+    <section id="story">
+        <div class="container">
+            <div class="section-header">
+                <h2 data-lang-pl="Wyobraź sobie..." data-lang-de="Stell dir vor...">Wyobraź sobie...</h2>
+            </div>
+            
+            <div class="story-box">
+                <div class="story-title" data-lang-pl="Sobota rano. 9:47." data-lang-de="Samstagmorgen. 9:47 Uhr.">Sobota rano. 9:47.</div>
+                <p data-lang-pl="Pijesz kawę. Telefon wibruje - wiadomość na TikToku:<br><em class='highlight'>'Cześć! Widziałem Twoje wideo o [twoja niche]. Możemy współpracować?'</em>" 
+                   data-lang-de="Du trinkst Kaffee. Das Handy vibriert – eine Nachricht auf TikTok:<br><em class='highlight'>'Hi! Ich habe dein Video über [deine Nische] gesehen. Können wir zusammenarbeiten?'</em>">
+                    Pijesz kawę. Telefon wibruje - wiadomość na TikToku:<br>
+                    <em class='highlight'>'Cześć! Widziałem Twoje wideo o [twoja niche]. Możemy współpracować?'</em>
+                </p>
+                <p style="margin-top: 16px;" 
+                   data-lang-pl="To już <span class='highlight'>trzeci lead w tym tygodniu</span>. Z TikToka. Bez zimnych telefonów." 
+                   data-lang-de="Das ist schon der <span class='highlight'>dritte Lead diese Woche</span>. Von TikTok. Ohne Kaltakquise.">
+                    To już <span class='highlight'>trzeci lead w tym tygodniu</span>. Z TikToka. Bez zimnych telefonów.
+                </p>
+                
+                <div class="story-effects">
+                    <div class="story-effect" data-lang-pl="Zamiast gonić zasięgi – ludzie wracają po Twoje treści" data-lang-de="Anstatt Reichweite zu jagen – kommen Menschen zu deinen Inhalten zurück">
+                        Zamiast gonić zasięgi – ludzie wracają po Twoje treści
+                    </div>
+                    <div class="story-effect" data-lang-pl="7-8h/tydzień wolnego (co zrobisz z tym czasem?)" data-lang-de="7-8h/Woche frei (was wirst du mit dieser Zeit machen?)">
+                        7-8h/tydzień wolnego (co zrobisz z tym czasem?)
+                    </div>
+                    <div class="story-effect" data-lang-pl="Rozumiesz TikToka lepiej niż 90% twórców" data-lang-de="Du verstehst TikTok besser als 90% der Creator">
+                        Rozumiesz TikToka lepiej niż 90% twórców
+                    </div>
+                </div>
+            </div>
+            
+            <div class="cta-buttons" style="margin-top: 48px;">
+                <a href="#pricing" class="btn btn-primary" data-lang-pl="ZACZNIJ Z STARTER - 97 EUR" data-lang-de="STARTE MIT STARTER - 97 EUR">ZACZNIJ Z STARTER - 97 EUR</a>
+                <a href="#pricing" class="btn btn-secondary" data-lang-pl="COMPLETE - 297 EUR" data-lang-de="COMPLETE - 297 EUR">COMPLETE - 297 EUR</a>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Process Section -->
+    <section style="padding: 80px 0; background: linear-gradient(180deg, transparent 0%, rgba(0, 224, 232, 0.03) 50%, transparent 100%);">
+        <div class="container">
+            <div class="section-header">
+                <h2 data-lang-pl="Jak to działa w praktyce?" data-lang-de="Wie funktioniert das in der Praxis?">Jak to działa w praktyce?</h2>
+                <p data-lang-pl="Prosty proces w 3 krokach" data-lang-de="Einfacher Prozess in 3 Schritten">Prosty proces w 3 krokach</p>
+            </div>
+            
+            <div class="process-grid">
+                <div class="process-step">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <h3 data-lang-pl="Powiedz Floezzo kim jesteś" data-lang-de="Sag Floezzo, wer du bist">Powiedz Floezzo kim jesteś</h3>
+                        <p data-lang-pl="Opisujesz swoją niche, grupę docelową i co oferujesz. Floezzo to zapamięta i dostosuje wszystko do Twojej marki." 
+                           data-lang-de="Du beschreibst deine Nische, Zielgruppe und was du anbietest. Floezzo merkt sich das und passt alles an deine Marke an.">
+                            Opisujesz swoją niche, grupę docelową i co oferujesz. Floezzo to zapamięta i dostosuje wszystko do Twojej marki.
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="process-step">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        <h3 data-lang-pl="Generuj scenariusze w każdym języku dopasowanym pod klienta" 
+                            data-lang-de="Generiere Skripte in jeder Sprache, angepasst an den Kunden">
+                            Generuj scenariusze w każdym języku dopasowanym pod klienta
+                        </h3>
+                        <p data-lang-pl="Jeden prompt = kompletny scenariusz z hookiem, CTA, hashtagami. Gotowy do nagrania w 5 minut." 
+                           data-lang-de="Ein Prompt = vollständiges Skript mit Hook, CTA, Hashtags. Bereit zum Filmen in 5 Minuten.">
+                            Jeden prompt = kompletny scenariusz z hookiem, CTA, hashtagami. Gotowy do nagrania w 5 minut.
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="process-step">
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        <h3 data-lang-pl="Publikuj i ucz się" data-lang-de="Veröffentliche und lerne">Publikuj i ucz się</h3>
+                        <p data-lang-pl="Floezzo wyjaśnia każdą decyzję. Po 1–2 miesiącach rozumiesz TikToka lepiej niż 90% twórców." 
+                           data-lang-de="Floezzo erklärt jede Entscheidung. Nach 1-2 Monaten verstehst du TikTok besser als 90% der Creator.">
+                            Floezzo wyjaśnia każdą decyzję. Po 1–2 miesiącach rozumiesz TikToka lepiej niż 90% twórców.
+                        </p>
+                    </div>
+                </div>
+            </div>
+            
+            <div style="text-align: center; margin-top: 60px; padding: 40px; background: var(--glass); border: 1px solid var(--accent); border-radius: 20px; max-width: 700px; margin-left: auto; margin-right: auto;">
+                <h3 style="color: var(--accent); margin-bottom: 16px; font-size: 1.8rem;" 
+                    data-lang-pl="Learning by doing" 
+                    data-lang-de="Learning by doing">Learning by doing</h3>
+                <p style="color: var(--text-secondary); font-size: 1.2rem; line-height: 1.8;" 
+                   data-lang-pl="Nie tracisz czasu na kursy. Uczysz się podczas tworzenia contentu. Floezzo jest Twoim AI mentotem, który tłumaczy każdy krok." 
+                   data-lang-de="Du verschwendest keine Zeit mit Kursen. Du lernst beim Content-Erstellen. Floezzo ist dein KI-Mentor, der jeden Schritt erklärt.">
+                    Nie tracisz czasu na kursy. Uczysz się podczas tworzenia contentu. 
+                    Floezzo jest Twoim AI mentotem, który tłumaczy każdy krok.
+                </p>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Pricing Section -->
+    <section id="pricing">
+        <div class="container">
+            <div class="section-header">
+                <h2 data-lang-pl="Wybierz swój plan" data-lang-de="Wähle deinen Plan">Wybierz swój plan</h2>
+            </div>
+            
+            <div class="pricing-grid">
+                <div class="pricing-card">
+                    <div class="pricing-header">
+                        <h3 data-lang-pl="Pakiet Starter" data-lang-de="Starter-Paket">Pakiet Starter</h3>
+                    </div>
+                    <div class="pricing-price">97 <span>EUR</span></div>
+                    <ul class="pricing-features">
+                        <li data-lang-pl="Floezzo GPT lifetime" data-lang-de="Floezzo GPT lifetime">Floezzo GPT lifetime</li>
+                        <li data-lang-pl="3 kluczowe tryby (Kreacja, Onboarding, Edukacja)" 
+                            data-lang-de="3 Hauptmodi (Kreation, Onboarding, Bildung)">
+                            3 kluczowe tryby (Kreacja, Onboarding, Edukacja)
+                        </li>
+                        <li data-lang-pl="Playbook + Prompty" data-lang-de="Playbook + Prompts">Playbook + Prompty</li>
+                        <li data-lang-pl="1 rozmowa 20min" data-lang-de="1 Gespräch 20min">1 rozmowa 20min</li>
+                        <li data-lang-pl="Support od twórców" data-lang-de="Support von den Machern">Support od twórców</li>
+                    </ul>
+                    <a href="#contact" class="btn btn-secondary" style="width: 100%; margin-top: auto;" 
+                       data-lang-pl="Wybierz Starter" 
+                       data-lang-de="Wähle Starter">Wybierz Starter</a>
+                </div>
+                
+                <div class="pricing-card featured" data-featured="REKOMENDOWANY">
+                    <div class="pricing-header">
+                        <h3 data-lang-pl="Pakiet Complete" data-lang-de="Complete-Paket">Pakiet Complete</h3>
+                    </div>
+                    <div class="pricing-price">297 <span>EUR</span></div>
+                    <ul class="pricing-features">
+                        <li data-lang-pl="Floezzo GPT lifetime" data-lang-de="Floezzo GPT lifetime">Floezzo GPT lifetime</li>
+                        <li data-lang-pl="WSZYSTKIE 6 trybów" data-lang-de="ALLE 6 Modi">WSZYSTKIE 6 trybów</li>
+                        <li data-lang-pl="Playbook + Prompty" data-lang-de="Playbook + Prompts">Playbook + Prompty</li>
+                        <li data-lang-pl="2 rozmowy (setup + onboarding)" 
+                            data-lang-de="2 Gespräche (Setup + Onboarding)">
+                            2 rozmowy (setup + onboarding)
+                        </li>
+                        <li data-lang-pl="Support od twórców" data-lang-de="Support von den Machern">Support od twórców</li>
+                    </ul>
+                    <a href="#contact" class="btn btn-primary" style="width: 100%; margin-top: auto;" 
+                       data-lang-pl="Wybierz Complete" 
+                       data-lang-de="Wähle Complete">Wybierz Complete</a>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Modes Section -->
+    <section id="modes">
+        <div class="container">
+            <div class="section-header">
+                <h2 data-lang-pl="6 trybów pracy" data-lang-de="6 Arbeitsmodi">6 trybów pracy</h2>
+                <p data-lang-pl="Każdy tryb rozwiązuje konkretny problem" 
+                   data-lang-de="Jeder Modus löst ein spezifisches Problem">Każdy tryb rozwiązuje konkretny problem</p>
+            </div>
+            
+            <div class="modes-grid">
+                <div class="mode-card">
+                    <div class="mode-header">
+                        <div>
+                            <div class="mode-title" data-lang-pl="TRYB 1 - Kreacja" data-lang-de="MODUS 1 - Kreation">TRYB 1 - Kreacja</div>
+                            <div class="mode-availability">
+                                <span class="badge badge-starter">Starter</span>
+                                <span class="badge badge-complete">Complete</span>
+                            </div>
+                        </div>
+                    </div>
+                    <p data-lang-pl="Tworzy scenariusze po niemiecku z hookiem, CTA, hashtagami" 
+                       data-lang-de="Erstellt Skripte auf Deutsch mit Hook, CTA, Hashtags">
+                        Tworzy scenariusze po niemiecku z hookiem, CTA, hashtagami
+                    </p>
+                </div>
+                
+                <div class="mode-card">
+                    <div class="mode-header">
+                        <div>
+                            <div class="mode-title" data-lang-pl="TRYB 2 - Plan Treści" data-lang-de="MODUS 2 - Content-Plan">TRYB 2 - Plan Treści</div>
+                            <div class="mode-availability">
+                                <span class="badge badge-complete">Complete</span>
+                            </div>
+                        </div>
+                    </div>
+                    <p data-lang-pl="Strategia 7-21 dni publikacji" 
+                       data-lang-de="Strategie für 7-21 Tage Veröffentlichung">
+                        Strategia 7-21 dni publikacji
+                    </p>
+                </div>
+                
+                <div class="mode-card">
+                    <div class="mode-header">
+                        <div>
+                            <div class="mode-title" data-lang-pl="TRYB 3 - Odpowiedzi" data-lang-de="MODUS 3 - Antworten">TRYB 3 - Odpowiedzi</div>
+                            <div class="mode-availability">
+                                <span class="badge badge-complete">Complete</span>
+                            </div>
+                        </div>
+                    </div>
+                    <p data-lang-pl="Pisze w tonie marki, angażuje audience" 
+                       data-lang-de="Schreibt im Markenton, engagiert die Zielgruppe">
+                        Pisze w tonie marki, angażuje audience
+                    </p>
+                </div>
+                
+                <div class="mode-card">
+                    <div class="mode-header">
+                        <div>
+                            <div class="mode-title" data-lang-pl="TRYB 4 - Onboarding" data-lang-de="MODUS 4 - Onboarding">TRYB 4 - Onboarding</div>
+                            <div class="mode-availability">
+                                <span class="badge badge-starter">Starter</span>
+                                <span class="badge badge-complete">Complete</span>
+                            </div>
+                        </div>
+                    </div>
+                    <p data-lang-pl="Prowadzi krok po kroku pierwsze 48h" 
+                       data-lang-de="Führt Schritt für Schritt durch die ersten 48h">
+                        Prowadzi krok po kroku pierwsze 48h
+                    </p>
+                </div>
+                
+                <div class="mode-card">
+                    <div class="mode-header">
+                        <div>
+                            <div class="mode-title" data-lang-pl="TRYB 5 - Diagnostyka" data-lang-de="MODUS 5 - Diagnostik">TRYB 5 - Diagnostyka</div>
+                            <div class="mode-availability">
+                                <span class="badge badge-complete">Complete</span>
+                            </div>
+                        </div>
+                    </div>
+                    <p data-lang-pl="Analizuje Analytics, wskazuje co poprawić" 
+                       data-lang-de="Analysiert Analytics, zeigt Verbesserungen auf">
+                        Analizuje Analytics, wskazuje co poprawić
+                    </p>
+                </div>
+                
+                <div class="mode-card">
+                    <div class="mode-header">
+                        <div>
+                            <div class="mode-title" data-lang-pl="TRYB 6 - Edukacja" data-lang-de="MODUS 6 - Bildung">TRYB 6 - Edukacja</div>
+                            <div class="mode-availability">
+                                <span class="badge badge-starter">Starter</span>
+                                <span class="badge badge-complete">Complete</span>
+                            </div>
+                        </div>
+                    </div>
+                    <p data-lang-pl="Wyjaśnia mechanizmy TikToka - uczysz się robiąc" 
+                       data-lang-de="Erklärt TikTok-Mechanismen – du lernst durch Tun">
+                        Wyjaśnia mechanizmy TikToka - uczysz się robiąc
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Proof Section -->
+    <section id="proof">
+        <div class="container">
+            <div class="section-header">
+                <h2 data-lang-pl="Dowody sukcesu" data-lang-de="Erfolgsbeweise">Dowody sukcesu</h2>
+            </div>
+            
+            <div class="case-studies">
+                <div class="case-study">
+                    <h3 class="case-title" data-lang-pl="Case Study #1: Research 3,042 freelancerów" 
+                                          data-lang-de="Case Study #1: Studie mit 3.042 Freelancern">
+                        Case Study #1: Research 3,042 freelancerów
+                    </h3>
+                    <p style="color: var(--text-secondary); margin-bottom: 24px; font-size: 1.1rem;" 
+                       data-lang-pl="Badanie przeprowadzone w Q4 2024 wśród freelancerów w DACH region:" 
+                       data-lang-de="Studie durchgeführt im Q4 2024 unter Freelancern in der DACH-Region:">
+                        Badanie przeprowadzone w Q4 2024 wśród freelancerów w DACH region:
+                    </p>
+                    <div class="case-stats">
+                        <div class="case-stat">
+                            <div class="case-stat-value">77%</div>
+                            <div class="case-stat-label" data-lang-pl="wymienia akwizycję jako problem #1" 
+                                                        data-lang-de="nennen Akquise als Problem #1">
+                                wymienia akwizycję jako problem #1
+                            </div>
+                        </div>
+                        <div class="case-stat">
+                            <div class="case-stat-value">70%</div>
+                            <div class="case-stat-label" data-lang-pl="NIE używa AI mimo że to biggest pain point" 
+                                                        data-lang-de="nutzen KEINE KI, obwohl es der größte Schmerzpunkt ist">
+                                NIE używa AI mimo że to biggest pain point
+                            </div>
+                        </div>
+                        <div class="case-stat">
+                            <div class="case-stat-value">100%</div>
+                            <div class="case-stat-label" data-lang-pl="Floezzo wypełnia tę lukę" 
+                                                        data-lang-de="Floezzo füllt diese Lücke">
+                                Floezzo wypełnia tę lukę
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="cta-buttons" style="margin-top: 48px;">
+                <a href="#pricing" class="btn btn-primary" data-lang-pl="ZACZNIJ DZIŚ - STARTER 97 EUR" 
+                                                          data-lang-de="STARTE HEUTE - STARTER 97 EUR">
+                    ZACZNIJ DZIŚ - STARTER 97 EUR
+                </a>
+                <a href="#pricing" class="btn btn-secondary" data-lang-pl="COMPLETE 297 EUR" 
+                                                             data-lang-de="COMPLETE 297 EUR">
+                    COMPLETE 297 EUR
+                </a>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Objections Section -->
+    <section id="objections">
+        <div class="container">
+            <div class="section-header">
+                <h2 data-lang-pl="Obiekcje upfront" data-lang-de="Einwände im Voraus">Obiekcje upfront</h2>
+            </div>
+            
+            <div class="objections-grid">
+                <div class="objection-card">
+                    <div class="objection-question" data-lang-pl="Nie mam czasu na naukę" 
+                                                    data-lang-de="Ich habe keine Zeit zum Lernen">
+                        Nie mam czasu na naukę
+                    </div>
+                    <p class="objection-answer" data-lang-pl="Floezzo = learning by doing. Po 1–2 miesiącach rozumiesz TikToka" 
+                                                data-lang-de="Floezzo = Learning by Doing. Nach 1-2 Monaten verstehst du TikTok">
+                        Floezzo = learning by doing. Po 1–2 miesiącach rozumiesz TikToka
+                    </p>
+                </div>
+                
+                <div class="objection-card">
+                    <div class="objection-question" data-lang-pl="Nie znam TikToka" 
+                                                    data-lang-de="Ich kenne TikTok nicht">
+                        Nie znam TikToka
+                    </div>
+                    <p class="objection-answer" data-lang-pl="TRYB 4 prowadzi krok po kroku przez pierwsze 48h" 
+                                                data-lang-de="MODUS 4 führt dich Schritt für Schritt durch die ersten 48h">
+                        TRYB 4 prowadzi krok po kroku przez pierwsze 48h
+                    </p>
+                </div>
+                
+                <div class="objection-card">
+                    <div class="objection-question" data-lang-pl="To za drogie" 
+                                                    data-lang-de="Das ist zu teuer">
+                        To za drogie
+                    </div>
+                    <p class="objection-answer" data-lang-pl="Starter 97 EUR = 10% tygodniowego kosztu contentu. 1 nowy klient = 500-3,000 EUR (zwrot przy pierwszym)" 
+                                                data-lang-de="Starter 97 EUR = 10% der wöchentlichen Content-Kosten. 1 neuer Kunde = 500-3.000 EUR (ROI beim ersten)">
+                        Starter 97 EUR = 10% tygodniowego kosztu contentu. 1 nowy klient = 500-3,000 EUR (zwrot przy pierwszym)
+                    </p>
+                </div>
+                
+                <div class="objection-card">
+                    <div class="objection-question" data-lang-pl="Boję się kamery" 
+                                                    data-lang-de="Ich habe Angst vor der Kamera">
+                        Boję się kamery
+                    </div>
+                    <p class="objection-answer" data-lang-pl="TRYB 1 + 6 pokazują formaty bez twarzy" 
+                                                data-lang-de="MODUS 1 + 6 zeigen Formate ohne Gesicht">
+                        TRYB 1 + 6 pokazują formaty bez twarzy
+                    </p>
+                </div>
+            </div>
+            
+            <div style="text-align: center; margin-top: 48px; padding: 32px; background: var(--glass); border-radius: 16px; max-width: 700px; margin-left: auto; margin-right: auto;">
+                <h3 style="color: var(--accent); margin-bottom: 24px;" 
+                    data-lang-pl="Jedyne co potrzebujesz:" 
+                    data-lang-de="Das Einzige, was du brauchst:">
+                    Jedyne co potrzebujesz:
+                </h3>
+                <div style="display: flex; flex-direction: column; gap: 16px; text-align: left;">
+                    <div style="display: flex; align-items: center; gap: 12px;">
+                        <span>✓</span>
+                        <span data-lang-pl="2-3h/tydzień na filmy" 
+                              data-lang-de="2-3h/Woche für Videos">2-3h/tydzień na filmy</span>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 12px;">
+                        <span>✓</span>
+                        <span data-lang-pl="ChatGPT Plus (20 EUR/msc)" 
+                              data-lang-de="ChatGPT Plus (20 EUR/Monat)">ChatGPT Plus (20 EUR/msc)</span>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 12px;">
+                        <span>✓</span>
+                        <span data-lang-pl="Gotowość do działania" 
+                              data-lang-de="Bereitschaft zum Handeln">Gotowość do działania</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="cta-buttons" style="margin-top: 48px;">
+                <a href="#pricing" class="btn btn-secondary" data-lang-pl="STARTER - 97 EUR - Testuj bez ryzyka" 
+                                                             data-lang-de="STARTER - 97 EUR - Teste risikofrei">
+                    STARTER - 97 EUR - Testuj bez ryzyka
+                </a>
+                <a href="#pricing" class="btn btn-primary" data-lang-pl="COMPLETE - 297 EUR - Pełny system" 
+                                                           data-lang-de="COMPLETE - 297 EUR - Vollständiges System">
+                    COMPLETE - 297 EUR - Pełny system
+                </a>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="container">
+            <p data-lang-pl="Floezzo - System contentu TikTok" 
+               data-lang-de="Floezzo - TikTok-Content-System">Floezzo - System contentu TikTok</p>
+            <p style="margin-top: 8px; font-size: 0.9rem;" 
+               data-lang-pl="Kontakt: kontakt@floezzo.com" 
+               data-lang-de="Kontakt: kontakt@floezzo.com">Kontakt: kontakt@floezzo.com</p>
+            <p style="margin-top: 16px;" 
+               data-lang-pl="&copy; 2025 Floezzo. Wszystkie prawa zastrzeżone." 
+               data-lang-de="&copy; 2025 Floezzo. Alle Rechte vorbehalten.">&copy; 2025 Floezzo. Wszystkie prawa zastrzeżone.</p>
+        </div>
+    </footer>
+    
+    <!-- Sticky CTA -->
+    <div class="sticky-cta" id="sticky-cta">
+        <div class="container">
+            <div class="cta-buttons">
+                <a href="#pricing" class="btn btn-primary" data-lang-pl="STARTER - 97 EUR" data-lang-de="STARTER - 97 EUR">STARTER - 97 EUR</a>
+                <a href="#pricing" class="btn btn-primary" data-lang-pl="COMPLETE - 297 EUR" data-lang-de="COMPLETE - 297 EUR">COMPLETE - 297 EUR</a>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // Language Switcher
+        const currentLang = { value: 'pl' };
+        
+        function switchLanguage(lang) {
+            currentLang.value = lang;
+            document.documentElement.lang = lang;
+            
+            // Update all elements with language attributes
+            document.querySelectorAll('[data-lang-pl]').forEach(el => {
+                const plText = el.getAttribute('data-lang-pl');
+                const deText = el.getAttribute('data-lang-de');
+                
+                if (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA') {
+                    el.placeholder = lang === 'pl' ? plText : deText;
+                } else if (el.innerHTML.includes('<')) {
+                    // For elements with HTML content
+                    el.innerHTML = lang === 'pl' ? plText : deText;
+                } else {
+                    el.textContent = lang === 'pl' ? plText : deText;
+                }
+            });
+            
+            // Update recommended badge
+            document.querySelectorAll('.recommended').forEach(el => {
+                el.setAttribute('data-recommended', lang === 'pl' ? 'REKOMENDOWANY' : 'EMPFOHLEN');
+            });
+            
+            // Update featured badge
+            document.querySelectorAll('.pricing-card.featured').forEach(el => {
+                el.setAttribute('data-featured', lang === 'pl' ? 'REKOMENDOWANY' : 'EMPFOHLEN');
+            });
+            
+            // Update language buttons
+            document.querySelectorAll('.lang-btn').forEach(btn => {
+                btn.classList.toggle('active', btn.getAttribute('data-lang') === lang);
+            });
+            
+            // Clear existing stats and generate new ones in the correct language
+            document.querySelectorAll('.stat-item').forEach(stat => stat.remove());
+            
+            // Generate initial stats in new language
+            for (let i = 0; i < 5; i++) {
+                setTimeout(() => createStat(), i * 500);
+            }
+        }
+        
+        // Language button listeners
+        document.querySelectorAll('.lang-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                switchLanguage(btn.getAttribute('data-lang'));
+            });
+        });
+        
+        // Navigation scroll effect
+        const nav = document.getElementById('nav');
+        const mobileToggle = document.getElementById('mobile-toggle');
+        const navLinks = document.getElementById('nav-links');
+        
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 100) {
+                nav.classList.add('scrolled');
+            } else {
+                nav.classList.remove('scrolled');
+            }
+        });
+        
+        // Mobile menu
+        mobileToggle.addEventListener('click', () => {
+            navLinks.classList.toggle('mobile-open');
+        });
+        
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('mobile-open');
+            });
+        });
+        
+        // Particles
+        const particlesContainer = document.getElementById('particles');
+        const particleCount = 50;
+        
+        for (let i = 0; i < particleCount; i++) {
+            const particle = document.createElement('div');
+            particle.className = 'particle';
+            particle.style.left = Math.random() * 100 + '%';
+            particle.style.animationDelay = Math.random() * 15 + 's';
+            particle.style.animationDuration = (10 + Math.random() * 10) + 's';
+            particlesContainer.appendChild(particle);
+        }
+        
+        // Rising Stats
+        const statsContainer = document.getElementById('stats-container');
+        const statTypesPL = [
+            { texts: ['+15K wyświetleń', '+8.2K views', '+22K odsłon', '+10K reach'] },
+            { texts: ['+1.2K polubień', '+850 ❤️', '+2.1K lajków', '+3K polubień'] },
+            { texts: ['+340 komentarzy', '+156 komentarzy', '+420 reakcji'] },
+            { texts: ['+85% wzrost', '+120% więcej', '+95% wzrost'] },
+            { texts: ['🔥 Na czasie!', '⚡ Viral!', '🚀 Trend!'] },
+            { texts: ['+500 obserwujących', '+1.5K followersów', '+890 subskrybentów'] },
+            { texts: ['200K zasięg', '150K wyświetleń', '300K impressions'] },
+            { texts: ['98% zaangażowanie', '95% interakcji', '92% aktywność'] },
+            { texts: ['📈 Rośnie!', '🎯 Hit!', '💎 Top content!'] },
+            { texts: ['+2.5K udostępnień', '+1.8K zapisów', '+3.2K share'] }
+        ];
+        
+        const statTypesDE = [
+            { texts: ['+15K Aufrufe', '+8.2K Views', '+22K Ansichten', '+10K Reach'] },
+            { texts: ['+1.2K Likes', '+850 ❤️', '+2.1K Gefällt mir', '+3K Likes'] },
+            { texts: ['+340 Kommentare', '+156 Kommentare', '+420 Reaktionen'] },
+            { texts: ['+85% Wachstum', '+120% mehr', '+95% Wachstum'] },
+            { texts: ['🔥 Aktuell!', '⚡ Viral!', '🚀 Trend!'] },
+            { texts: ['+500 Follower', '+1.5K Follower', '+890 Abonnenten'] },
+            { texts: ['200K Reichweite', '150K Aufrufe', '300K Impressions'] },
+            { texts: ['98% Engagement', '95% Interaktion', '92% Aktivität'] },
+            { texts: ['📈 Wächst!', '🎯 Hit!', '💎 Top Content!'] },
+            { texts: ['+2.5K Shares', '+1.8K Saves', '+3.2K Share'] }
+        ];
+        
+        function createStat() {
+            const stat = document.createElement('div');
+            stat.className = 'stat-item';
+            
+            const statTypes = currentLang.value === 'pl' ? statTypesPL : statTypesDE;
+            const randomStat = statTypes[Math.floor(Math.random() * statTypes.length)];
+            const randomText = randomStat.texts[Math.floor(Math.random() * randomStat.texts.length)];
+            
+            stat.innerHTML = `<span>${randomText}</span>`;
+            stat.setAttribute('data-lang-stat', 'true'); // Oznacz jako stat do aktualizacji
+            
+            stat.style.left = Math.random() * 80 + 10 + '%';
+            stat.style.animationDuration = (8 + Math.random() * 6) + 's';
+            stat.style.animationDelay = Math.random() * 5 + 's';
+            
+            statsContainer.appendChild(stat);
+            
+            setTimeout(() => {
+                stat.remove();
+            }, 14000);
+        }
+        
+        for (let i = 0; i < 8; i++) {
+            setTimeout(() => createStat(), i * 1500);
+        }
+        
+        setInterval(createStat, 2000);
+        
+        // Sticky CTA
+        const stickyCta = document.getElementById('sticky-cta');
+        const footer = document.querySelector('footer');
+        
+        window.addEventListener('scroll', () => {
+            const footerRect = footer.getBoundingClientRect();
+            const windowHeight = window.innerHeight;
+            
+            // Pokaż sticky CTA po przewinięciu 800px
+            // Ukryj gdy footer jest widoczny na ekranie
+            if (window.pageYOffset > 800 && footerRect.top > windowHeight) {
+                stickyCta.classList.add('visible');
+            } else {
+                stickyCta.classList.remove('visible');
+            }
+        });
+        
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
